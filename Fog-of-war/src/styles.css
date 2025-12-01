@@ -1,0 +1,196 @@
+:root{
+  --bg:#0f1720;
+  --panel:#0b1220;
+  --accent:#1ec5a8;
+  --muted:#95a3b8;
+
+  /* Glow Colors */
+  --fog-glow:#1ec5a822;
+  --danger-pulse:#ff3b3b55;
+}
+
+/* GLOBAL RESET */
+*{box-sizing:border-box}
+
+/* 🌄 BACKGROUND IMAGE + DARK OVERLAY */
+body{
+  margin:0;
+  font-family:Inter,Roboto,Arial;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+    url("./assets/sounds/logo.jpg") no-repeat center center fixed;
+
+  background-size:cover;
+  background-color:var(--bg);
+
+  color:#fff;
+  display:flex;
+  justify-content:center;
+
+  transition:background 0.5s ease;
+}
+
+/* 🔥 DANGER PULSE EFFECT (Enemy Too Close) */
+body.enemy-near {
+  animation: dangerPulse 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes dangerPulse {
+  0% { background-color: var(--bg); }
+  100% { background-color: #ff000020; }
+}
+
+/* MAIN ROOT */
+.app-root{width:100%;max-width:1100px;padding:18px}
+
+/* HEADER */
+.app-header{display:flex;align-items:center;gap:12px}
+.app-header h1{margin:0}
+.sub{margin:0;color:var(--muted)}
+main{margin-top:12px}
+
+/* FOOTER */
+.app-footer{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+/* GAME LAYOUT */
+.game-area{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+
+/* 🧊 GLASS PANEL UPGRADE */
+.board-panel{
+  background:rgba(11,18,32,0.55);
+  backdrop-filter:blur(10px);
+  border:1px solid #ffffff22;
+  padding:12px;
+  border-radius:12px;
+  box-shadow:0 0 18px #0008;
+}
+
+/* CANVAS AREA */
+.canvas-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+}
+
+/* 🌫️ FOG GLOW ANIMATION BEHIND MAZE */
+.canvas-wrap::before{
+  content:"";
+  position:absolute;
+  width:80%;
+  height:80%;
+  top:10%;
+  left:10%;
+  border-radius:50%;
+  background:radial-gradient(var(--fog-glow), transparent 80%);
+  filter:blur(50px);
+  animation:fogPulse 4s ease-in-out infinite;
+  z-index:-1;
+}
+
+@keyframes fogPulse {
+  0% { opacity:0.4; transform:scale(1); }
+  50% { opacity:0.8; transform:scale(1.1); }
+  100% { opacity:0.4; transform:scale(1); }
+}
+
+/* MAZE CANVAS */
+canvas#gameCanvas{
+  background:#000;
+  border-radius:10px;
+  border:3px solid #111;
+  max-width:100%;
+  transition:box-shadow .25s;
+}
+
+/* ⚡ Canvas glow when power-up active */
+canvas#gameCanvas.power-active {
+  box-shadow:0 0 25px var(--accent);
+}
+
+/* CONTROLS */
+.controls{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ctrl-row{display:flex;gap:8px}
+
+/* BUTTONS */
+.btn{
+  background:#111;
+  border:1px solid #222;
+  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:14px;
+  transition:all 0.2s ease;
+}
+
+/* Button Hover Shine */
+.btn:hover{
+  background:#1a1a1a;
+  box-shadow:0 0 10px #000a;
+  transform:translateY(-2px);
+}
+
+/* INFO PANEL */
+.info-panel{
+  width:260px;
+  background:rgba(7,16,33,0.55);
+  backdrop-filter:blur(10px);
+  padding:12px;
+  border-radius:12px;
+  box-shadow:inset 0 0 20px #0004, 0 0 18px #0008;
+}
+
+.stat{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+  color:var(--muted);
+}
+
+/* MINI MAP */
+.minimap{
+  margin-top:10px;
+  border:1px solid #1b2733;
+  padding:6px;
+  background:#02060a99;
+  border-radius:6px;
+  backdrop-filter:blur(4px);
+}
+
+/* POWER UP BUTTONS */
+.power-btn{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:6px;
+  background:#111;
+  border:1px solid #1ec5a8;
+  color:var(--accent);
+  transition:all 0.2s ease;
+}
+
+/* Power active animation */
+.power-btn.active{
+  animation: powerPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes powerPulse {
+  0% { box-shadow:0 0 5px var(--accent); }
+  100% { box-shadow:0 0 20px var(--accent); }
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .game-area{flex-direction:column;align-items:center}
+  .info-panel{width:100%}
+}
